@@ -1,4 +1,5 @@
 # Build output: the exe is attached to GitHub Releases instead
 bin/
+dist/
 *.exe
 *.pdb

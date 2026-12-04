@@ -8,14 +8,20 @@ This replaces the 2008 VetterSoft *Continuous Silence*. It keeps your optical re
 - It had no settings, no log and no way to see whether it was working.
 
 ## Install
-1. Create a folder, for example `%LocalAppData%\Programs\Continuous Silence 2`. Paste that path into the File Explorer address bar.
-2. Download the exe from the [latest release](https://github.com/TronMach/Continuous-Silence-2/releases/latest), copy it into that folder, and run it. GitHub names it `Continuous.Silence.2.exe`. You can rename it to `Continuous Silence 2.exe` if you like.
+1. From the [latest release](https://github.com/TronMach/Continuous-Silence-2/releases/latest), download `ContinuousSilence2-Setup-<version>.exe` and run it.
    - Windows may show a SmartScreen prompt for an unsigned program. Choose **More info → Run anyway**.
-3. A green speaker icon appears in the tray. On first run it turns on **Start with Windows** automatically. You can switch that off in Settings.
-4. **Turn off the old program at startup:**
+   - It installs just for you, with no administrator prompt, into `%LocalAppData%\Programs\Continuous Silence 2`. It adds a Start menu shortcut and asks whether to **Start with Windows** (recommended).
+2. A green speaker icon appears in the tray.
+3. **Turn off the old program at startup:**
    - Open Task Manager and go to **Startup apps**.
    - Disable *Continuous Silence* (VetterSoft), or remove its shortcut from `shell:startup`.
    - You can leave the old folder in place as a fallback.
+
+**Updating:** run the newer setup. It closes the running copy and replaces it, and keeps your settings.
+
+**Uninstalling:** go to **Settings → Apps → Installed apps → Continuous Silence 2 → Uninstall**. It stops the app and removes it from startup. It also asks whether to delete your settings and log.
+
+**Without installing:** the release also has the plain program, `Continuous.Silence.2.exe`. Put it in any folder and run it. On first run it turns on Start with Windows by itself, and you can switch that off in Settings.
 
 You don't need to install anything else. The app runs on .NET Framework 4.8, which comes with Windows 10 and 11.
 
@@ -47,6 +53,7 @@ The usual sign of a sleeping receiver is that **the start of a sound gets cut of
 - Log: `%AppData%\ContinuousSilence\log.txt` (rolls over at 1 MB). Check it if the receiver ever drops out. It records every device switch and reconnect.
 
 ## Building from source
+- **Installer:** run `make-installer.cmd`. It builds the program and the setup into `dist\`. It needs [Inno Setup 6](https://jrsoftware.org/isinfo.php). The setup script is `installer\ContinuousSilence2.iss`, and it takes the version number from `AssemblyVersion` in `src\Program.cs`.
 - **Windows:** run `build.cmd`. It writes `bin\Continuous Silence 2.exe` using the C# compiler that comes with Windows. Close the app first if it's running from `bin`. Or run it by hand: `csc /target:winexe /win32icon:app.ico /out:"Continuous Silence 2.exe" src\*.cs`. Use the `csc.exe` that ships in `C:\Windows\Microsoft.NET\Framework64\v4.0.30319\`.
 - **Linux/Mono:** `mcs -sdk:4.8 -target:winexe -win32icon:app.ico -r:System.Windows.Forms.dll -r:System.Drawing.dll -out:"Continuous Silence 2.exe" src/*.cs`
 

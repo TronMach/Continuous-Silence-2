@@ -28,7 +28,11 @@ namespace ContinuousSilence
             if (firstRun)
             {
                 _settings.Save();
-                try { Autostart.Enabled = true; } catch (Exception ex) { Log.Write("Autostart setup failed: " + ex.Message); }
+                // The installer asks about Start with Windows itself; only the standalone exe turns it on by default.
+                if (!Autostart.InstalledBySetup)
+                {
+                    try { Autostart.Enabled = true; } catch (Exception ex) { Log.Write("Autostart setup failed: " + ex.Message); }
+                }
             }
             else Autostart.RefreshPathIfEnabled();
 

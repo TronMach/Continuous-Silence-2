@@ -94,6 +94,20 @@ namespace ContinuousSilence
             }
         }
 
+        // Set by the installer (HKCU\Software\ContinuousSilence, Installed=1), which handles Start with Windows itself.
+        public static bool InstalledBySetup
+        {
+            get
+            {
+                try
+                {
+                    using (var k = Registry.CurrentUser.OpenSubKey(@"Software\ContinuousSilence"))
+                        return k != null && k.GetValue("Installed") != null;
+                }
+                catch { return false; }
+            }
+        }
+
         // If the exe was moved, keep the Run entry pointing at the current location.
         public static void RefreshPathIfEnabled()
         {

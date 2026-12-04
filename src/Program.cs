@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("Continuous Silence")]
 [assembly: AssemblyDescription("Keeps optical/HDMI receivers, DACs and powered speakers awake with an inaudible signal.")]
 [assembly: AssemblyCopyright("JohnMark Alpers 2026 (modernized from VetterSoft Continuous Silence, 2008)")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyFileVersion("2.0.1.0")]
 [assembly: ComVisible(false)]
 
 namespace ContinuousSilence
