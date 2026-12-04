@@ -9,7 +9,7 @@ This replaces the 2008 VetterSoft *Continuous Silence*. It keeps your optical re
 
 ## Install
 1. Create a folder, for example `%LocalAppData%\Programs\Continuous Silence 2`. Paste that path into the File Explorer address bar.
-2. Download `Continuous Silence 2.exe` from the [latest release](https://github.com/TronMach/ContinuousSignal/releases/latest), copy it into that folder, and run it.
+2. Download the exe from the [latest release](https://github.com/TronMach/ContinuousSignal/releases/latest), copy it into that folder, and run it. GitHub names it `Continuous.Silence.2.exe`. You can rename it to `Continuous Silence 2.exe` if you like.
    - Windows may show a SmartScreen prompt for an unsigned program. Choose **More info → Run anyway**.
 3. A green speaker icon appears in the tray. On first run it turns on **Start with Windows** automatically. You can switch that off in Settings.
 4. **Turn off the old program at startup:**
